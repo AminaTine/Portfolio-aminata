@@ -1,0 +1,925 @@
+
+/* =====================================
+   1. COULEURS ET BASE DU SITE
+===================================== */
+
+:root {
+    --bleu-fond: #DCEAF7;
+    --bleu-clair: #EAF3FC;
+    --bleu-marine: #183653;
+    --bleu-texte: #405A72;
+    --rose: #E8A9B8;
+    --rose-clair: #F8E5EB;
+    --blanc: #FFFFFF;
+    --ombre: 0 8px 25px rgba(24, 54, 83, 0.09);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+    color: var(--bleu-marine);
+    margin: 0;
+    padding: 0;
+    background: var(--bleu-fond);
+}
+
+h1, h2, h3 {
+    color: var(--bleu-marine);
+    margin-top: 0;
+}
+
+p {
+    color: var(--bleu-texte);
+}
+
+a {
+    color: inherit;
+}
+
+
+/* =====================================
+   2. MENU DE NAVIGATION
+===================================== */
+
+header {
+    background: rgba(220, 234, 247, 0.96);
+    padding: 18px 5%;
+    box-shadow: none;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 28px;
+}
+
+nav ul li {
+    display: inline-block;
+    margin: 0;
+}
+
+nav ul li a {
+    color: var(--bleu-marine);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #C66F8A;
+}
+
+
+/* =====================================
+   3. SECTIONS GÉNÉRALES
+===================================== */
+
+section {
+    margin: 25px auto;
+    padding: 45px 5%;
+    max-width: 1400px;
+    background: transparent;
+    border-radius: 22px;
+    box-shadow: none;
+    scroll-margin-top: 90px;
+}
+
+section h2 {
+    font-size: 2rem;
+    margin-bottom: 28px;
+    position: relative;
+}
+
+section h2::after {
+    content: "";
+    display: block;
+    width: 75px;
+    height: 5px;
+    margin-top: 8px;
+    border-radius: 10px;
+    background: linear-gradient(
+        90deg,
+        var(--rose),
+        var(--bleu-marine)
+    );
+}
+
+
+/* =====================================
+   4. ACCUEIL
+===================================== */
+
+#moi {
+    background: transparent;
+    color: var(--bleu-marine);
+    text-align: left;
+    padding: 70px 6%;
+    min-height: 420px;
+}
+
+#moi h1 {
+    color: var(--bleu-marine);
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    line-height: 1.15;
+    margin-bottom: 15px;
+}
+
+#moi h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+#moi p {
+    color: var(--bleu-texte);
+    font-size: 1.2rem;
+}
+
+#moi a {
+    text-decoration: none;
+}
+
+
+/* =====================================
+   5. BOUTONS
+===================================== */
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+/* Bouton Télécharger mon CV */
+
+.cv-button {
+    display: inline-block;
+    background: var(--bleu-marine);
+    color: var(--blanc) !important;
+    border: 2px solid var(--bleu-marine);
+    padding: 13px 25px;
+    border-radius: 30px;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 12px 8px;
+    text-decoration: none !important;
+    transition: all 0.3s ease;
+}
+
+.cv-button:hover {
+    background: var(--rose);
+    color: var(--bleu-marine) !important;
+    border-color: var(--rose);
+    transform: translateY(-2px);
+}
+
+.linkedin-link {
+    display: block;
+    width: fit-content;
+    margin: 4px 8px;
+    color: var(--bleu-marine);
+    font-weight: 600;
+    text-decoration: underline !important;
+}
+
+.linkedin-link:hover {
+    color: #0A66C2;
+}
+
+/* Bouton rose réutilisable */
+
+.button-rose {
+    background: var(--rose) !important;
+    color: var(--bleu-marine) !important;
+    border-color: var(--rose) !important;
+}
+
+
+/* =====================================
+   6. COMPÉTENCES
+===================================== */
+
+#competences {
+    background: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+.competences-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.competence-groupe {
+    background: var(--blanc);
+    border: 1px solid rgba(24, 54, 83, 0.06);
+    border-top: 5px solid var(--rose);
+    border-radius: 18px;
+    box-shadow: var(--ombre);
+    padding: 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.competence-groupe:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(24, 54, 83, 0.13);
+}
+
+.competence-groupe h3 {
+    color: var(--bleu-marine);
+    margin-bottom: 18px;
+    font-size: 1.25rem;
+}
+
+.competence-intro {
+    color: var(--bleu-texte);
+    font-size: 0.95rem;
+    margin-bottom: 22px;
+}
+
+/* Grille des logos */
+
+.technologies-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 13px;
+    margin: 20px 0 25px;
+}
+
+.technologie {
+    min-height: 105px;
+    background: var(--bleu-clair);
+    border: 1px solid rgba(24, 54, 83, 0.06);
+    border-radius: 14px;
+    padding: 13px 5px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.technologie:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(24, 54, 83, 0.12);
+}
+
+.technologie i {
+    font-size: 2.4rem;
+    line-height: 1;
+}
+
+.technologie span {
+    color: var(--bleu-marine);
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-align: center;
+}
+
+/* Autres outils */
+
+.autres-outils {
+    background: var(--rose-clair);
+    border-radius: 13px;
+    padding: 15px;
+    margin-top: 15px;
+}
+
+.autres-outils h4 {
+    color: var(--bleu-marine);
+    margin: 0 0 7px;
+    font-size: 0.95rem;
+}
+
+.autres-outils p {
+    color: var(--bleu-texte);
+    font-size: 0.9rem;
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* Compétences professionnelles */
+
+.competence-categorie {
+    margin-bottom: 20px;
+}
+
+.competence-categorie:last-child {
+    margin-bottom: 0;
+}
+
+.competence-categorie h4 {
+    color: var(--bleu-marine);
+    margin: 0 0 6px;
+    font-size: 1rem;
+}
+
+.competence-categorie p {
+    color: var(--bleu-texte);
+    margin: 0;
+    line-height: 1.7;
+}
+
+/* Compatibilité avec les anciennes cartes */
+
+.competence-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.competence-item {
+    background: var(--blanc);
+    border: 1px solid rgba(24, 54, 83, 0.06);
+    border-radius: 18px;
+    box-shadow: var(--ombre);
+    padding: 24px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.competence-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(24, 54, 83, 0.13);
+}
+
+.competence-item h3 {
+    color: var(--bleu-marine);
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+}
+
+/* Masquer les anciennes barres de pourcentage */
+
+.progress-bar {
+    display: none;
+}
+
+
+/* =====================================
+   7. EXPÉRIENCES
+===================================== */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.experience-card {
+    background: var(--blanc);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: var(--ombre);
+    border-left: 5px solid var(--rose);
+    transition: transform 0.3s ease;
+}
+
+.experience-card:hover {
+    transform: translateY(-4px);
+}
+
+.experience-card h3 {
+    color: var(--bleu-marine);
+    margin-bottom: 12px;
+}
+
+.experience-card p {
+    margin-bottom: 10px;
+}
+
+.experience-card ul {
+    padding-left: 20px;
+    color: var(--bleu-texte);
+}
+
+.experience-card li {
+    margin-bottom: 8px;
+}
+
+
+/* =====================================
+   8. FORMATION
+===================================== */
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.education-card {
+    background: var(--blanc);
+    border-radius: 18px;
+    box-shadow: var(--ombre);
+    padding: 25px;
+    text-align: left;
+    border-top: 4px solid var(--rose);
+}
+
+.education-card h3 {
+    color: var(--bleu-marine);
+    margin-bottom: 12px;
+}
+
+.education-card p {
+    font-weight: normal;
+    margin-bottom: 5px;
+}
+
+
+/* =====================================
+   9. PORTFOLIO ET PROJETS
+===================================== */
+
+#portfolio {
+    background: var(--bleu-clair);
+    border-radius: 25px;
+}
+
+.portfolio-buttons {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.portfolio-buttons button {
+    background: var(--bleu-marine);
+    color: var(--blanc);
+    border: 2px solid var(--bleu-marine);
+    padding: 13px 25px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.portfolio-buttons button:hover {
+    background: var(--rose);
+    color: var(--bleu-marine);
+    border-color: var(--rose);
+    transform: translateY(-2px);
+}
+
+.project-container {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.project {
+    background: var(--blanc);
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: var(--ombre);
+}
+
+.project h3 {
+    color: var(--bleu-marine);
+    margin-bottom: 15px;
+}
+
+.project p {
+    margin-top: 15px;
+}
+
+.project-click-hint {
+   color: var(--bleu-marine);
+   font-weight: 700;
+   text-align: center;
+   padding: 12px 14px;
+   border: 1px dashed rgba(10, 43, 72, 0.35);
+   border-radius: 10px;
+   background: var(--bleu-clair);
+}
+
+body.dark-mode .project-click-hint {
+   color: #F1F5F9;
+   background: #294057;
+   border-color: rgba(241, 245, 249, 0.35);
+}
+
+.project-images {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.project-images img {
+    width: calc(50% - 8px);
+    max-height: 300px;
+    object-fit: contain;
+    background: var(--bleu-clair);
+    border-radius: 12px;
+}
+
+.project-images img {
+   cursor: zoom-in;
+   transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.project-images img:hover {
+   transform: scale(1.02);
+   box-shadow: 0 8px 20px rgba(10, 43, 72, 0.18);
+}
+
+.project-modal {
+   position: fixed;
+   inset: 0;
+   z-index: 1000;
+   display: none;
+   align-items: center;
+   justify-content: center;
+   padding: 30px;
+   background: rgba(10, 43, 72, 0.88);
+}
+
+.project-modal.open {
+   display: flex;
+}
+
+.project-modal-content {
+   position: relative;
+   width: min(1000px, 94vw);
+   max-height: 90vh;
+   display: grid;
+   grid-template-columns: minmax(0, 1.7fr) minmax(260px, 0.8fr);
+   gap: 24px;
+   overflow: auto;
+   background: var(--blanc);
+   border-radius: 18px;
+   padding: 24px;
+}
+
+.project-modal-content > img {
+   width: 100%;
+   max-height: 72vh;
+   object-fit: contain;
+   background: var(--bleu-clair);
+   border-radius: 12px;
+}
+
+.project-modal-close {
+   position: absolute;
+   top: 10px;
+   right: 14px;
+   z-index: 2;
+   width: 38px;
+   height: 38px;
+   border: 0;
+   border-radius: 50%;
+   background: var(--rose);
+   color: var(--bleu-marine);
+   font-size: 1.7rem;
+   line-height: 1;
+   cursor: pointer;
+}
+
+.project-modal-details {
+   padding: 20px 10px 10px 0;
+}
+
+.project-modal-details h3 {
+   color: var(--bleu-marine);
+   margin-bottom: 12px;
+}
+
+.project-modal-details h4 {
+   margin-top: 20px;
+   color: var(--bleu-marine);
+}
+
+.technology-tags {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 8px;
+   margin-top: 10px;
+}
+
+.technology-tags span {
+   background: var(--bleu-clair);
+   color: var(--bleu-marine);
+   border-radius: 999px;
+   padding: 7px 11px;
+   font-size: 0.88rem;
+   font-weight: 700;
+}
+
+body.dark-mode .project-modal-content {
+   background: #20364D;
+}
+
+body.dark-mode .project-modal-details h3,
+body.dark-mode .project-modal-details h4,
+body.dark-mode .technology-tags span {
+   color: #F1F5F9;
+}
+
+body.dark-mode .technology-tags span {
+   background: #294057;
+}
+
+
+/* =====================================
+   10. CONTACT
+===================================== */
+
+#contact {
+    background: var(--blanc);
+    border-radius: 22px;
+    box-shadow: var(--ombre);
+}
+
+#contact a {
+    color: var(--bleu-marine);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+#contact a:hover {
+    color: #C66F8A;
+}
+
+
+/* =====================================
+   11. APPARITION DES SECTIONS
+===================================== */
+
+section.visible {
+    animation: apparition 0.7s ease both;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   12. BOUTON MODE SOMBRE
+===================================== */
+
+.theme-button {
+    background: var(--bleu-marine);
+    color: var(--blanc);
+    border: none;
+    border-radius: 25px;
+    padding: 9px 15px;
+    font-size: 0.9rem;
+    margin-left: 15px;
+}
+
+.theme-button:hover {
+    background: #294F73;
+}
+
+
+/* =====================================
+   13. MODE SOMBRE
+===================================== */
+
+body.dark-mode {
+    background: #142334;
+    color: #F1F5F9;
+}
+
+body.dark-mode header {
+    background: #142334;
+}
+
+body.dark-mode nav ul li a,
+body.dark-mode h1,
+body.dark-mode h2,
+body.dark-mode h3 {
+    color: #F1F5F9;
+}
+
+body.dark-mode p,
+body.dark-mode li {
+    color: #D1DCE8;
+}
+
+body.dark-mode .competence-item,
+body.dark-mode .competence-groupe,
+body.dark-mode .experience-card,
+body.dark-mode .education-card,
+body.dark-mode .project,
+body.dark-mode #contact {
+    background: #20364D;
+    color: #F1F5F9;
+    border-color: #38536D;
+}
+
+body.dark-mode .competence-categorie h4,
+body.dark-mode .autres-outils h4 {
+    color: #F1F5F9;
+}
+
+body.dark-mode .competence-categorie p,
+body.dark-mode .autres-outils p,
+body.dark-mode .competence-intro {
+    color: #D1DCE8;
+}
+
+body.dark-mode .technologie {
+    background: #192D42;
+    border-color: #38536D;
+}
+
+body.dark-mode .technologie span {
+    color: #F1F5F9;
+}
+
+body.dark-mode .autres-outils {
+    background: #294057;
+}
+
+body.dark-mode #portfolio {
+    background: #192D42;
+}
+
+body.dark-mode .cv-button {
+    background: var(--rose);
+    color: var(--bleu-marine) !important;
+    border-color: var(--rose);
+}
+
+body.dark-mode .cv-button:hover {
+    background: var(--blanc);
+    color: var(--bleu-marine) !important;
+    border-color: var(--blanc);
+}
+
+body.dark-mode #contact a {
+    color: #F1F5F9;
+}
+
+
+/* =====================================
+   14. RESPONSIVE - TABLETTES
+===================================== */
+
+@media (max-width: 900px) {
+
+    .competence-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .competences-container {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-grid,
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        padding: 15px 3%;
+    }
+
+    nav ul {
+        gap: 12px 18px;
+    }
+}
+
+
+/* =====================================
+   15. RESPONSIVE - TÉLÉPHONES
+===================================== */
+
+@media (max-width: 600px) {
+
+    section {
+        margin: 12px auto;
+        padding: 30px 5%;
+    }
+
+    #moi {
+        padding: 45px 5%;
+        text-align: center;
+    }
+
+    #moi h1 {
+        font-size: 2.4rem;
+    }
+
+    #moi p {
+        font-size: 1rem;
+    }
+
+    section h2 {
+        font-size: 1.6rem;
+    }
+
+    .competence-grid,
+    .competences-container {
+        grid-template-columns: 1fr;
+    }
+
+    .technologies-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .technologie {
+        min-height: 95px;
+        padding: 10px 4px;
+    }
+
+    .technologie i {
+        font-size: 2rem;
+    }
+
+    .technologie span {
+        font-size: 0.78rem;
+    }
+
+    .experience-grid,
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-images img {
+        width: 100%;
+    }
+
+    .project-modal {
+        padding: 12px;
+    }
+
+    .project-modal-content {
+        grid-template-columns: 1fr;
+        padding: 15px;
+    }
+
+    .project-modal-content > img {
+        max-height: 55vh;
+    }
+
+    .project-modal-details {
+        padding: 5px 5px 12px;
+    }
+
+    .portfolio-buttons button {
+        font-size: 0.9rem;
+        padding: 11px 17px;
+    }
+
+    nav ul {
+        gap: 10px 14px;
+    }
+
+    nav ul li a {
+        font-size: 0.85rem;
+    }
+
+    .cv-button {
+        font-size: 0.95rem;
+    }
+}
+
+
+/* =====================================
+   16. PRÉFÉRENCES DE MOUVEMENT
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
